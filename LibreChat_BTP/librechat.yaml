@@ -1,0 +1,48 @@
+version: 1.0.5
+
+cache: true
+
+endpoints:
+  custom:
+    # RAG Q&A Endpoint
+    - name: "BTP RAG Q&A"
+      apiKey: "${BTP_API_KEY}"
+      baseURL: "http://host.docker.internal:8080/rag/api"  # ← Changed from rag_api
+      models:
+        default: ["rag-hybrid"]
+        fetch: false
+      titleConvo: true
+      titleModel: "rag-hybrid"
+      summarize: false
+      summaryModel: "rag-hybrid"
+      forcePrompt: false
+      modelDisplayLabel: "BTP RAG"
+      iconURL: "https://cdn-icons-png.flaticon.com/512/2083/2083213.png"
+
+    # Course Generator Endpoint
+    - name: "BTP Course Generator"
+      apiKey: "${BTP_API_KEY}"
+      baseURL: "http://host.docker.internal:8080/course/api"  # ← Changed
+      models:
+        default: ["course-generator"]
+        fetch: false
+      titleConvo: true
+      titleModel: "course-generator"
+      summarize: false
+      forcePrompt: false
+      modelDisplayLabel: "Course Generator"
+      iconURL: "https://cdn-icons-png.flaticon.com/512/2436/2436874.png"
+
+    # MCQ Generator Endpoint
+    - name: "BTP MCQ Generator"
+      apiKey: "${BTP_API_KEY}"
+      baseURL: "http://host.docker.internal:8080/mcq/api"  # ← Changed
+      models:
+        default: ["mcq-generator"]
+        fetch: false
+      titleConvo: true
+      titleModel: "mcq-generator"
+      summarize: false
+      forcePrompt: false
+      modelDisplayLabel: "MCQ Generator"
+      iconURL: "https://cdn-icons-png.flaticon.com/512/2997/2997495.png"

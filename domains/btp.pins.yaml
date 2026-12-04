@@ -1,0 +1,30 @@
+# Entity type pins for the BTP ontology — one curated class per ambiguous entity.
+# Names are matched like graph keys (case, accents' presence, quotes and outer punctuation are ignored);
+# classes must be assignable classes of ontologies/btp_v0.3.0.owl. After editing this file:
+#   python -m src.gold.apply_pins            (inspect: current graph types, edges that would become invalid)
+#   python -m src.gold.apply_pins --apply    (retype the existing nodes)
+#   python -m src.gold.graph_indexer --revalidate
+pins:
+  # Organisation (named as an Actor in the ontology's own Actor description)
+  QUALIBAT: Actor
+
+  # QUALIBAT asbestos-certification categories of works. The ontology's Procedure description lists
+  # "catégories de travaux"; "Ouvrages ..." are pinned to StructuralElement on purpose (built things).
+  Génie civil et terrains amiantifères: Procedure
+  Installations industrielles: Procedure
+  Matériels et équipements de transport: Procedure
+  Ouvrages extérieurs de bâtiment: StructuralElement
+  Ouvrages intérieurs de bâtiment: StructuralElement
+
+  # A prevention approach or an activity is a Procedure, not a Risk (see the Risk description in the .owl)
+  Prévention des risques: Procedure
+  Prévention des risques professionnels: Procedure
+  Travaux en hauteur: Procedure
+
+  # A guide / reference document is a Norm
+  Fiches Pathologie Bâtiment: Procedure
+
+  # Certification schemes: a normative reference for qualification (QUINQUENNALE is the same notion, short form)
+  Certification quinquennale: Norm
+  Certification probatoire: Norm
+  QUINQUENNALE: Norm

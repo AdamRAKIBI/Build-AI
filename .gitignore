@@ -1,0 +1,41 @@
+# ===== Secrets / configuration locale =====
+.env
+.env.*
+!.env.example
+config.ini
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Environnements virtuels
+env/
+venv/
+.venv/
+
+# ===== Node =====
+node_modules/
+npm-debug.log*
+
+# ===== LibreChat (données runtime des conteneurs) =====
+LibreChat_BTP/data-node/
+LibreChat_BTP/meili_data_*/
+LibreChat_BTP/logs/
+LibreChat_BTP/uploads/
+LibreChat_BTP/images/
+
+# ===== Logs =====
+*.log
+logs/
+
+# ===== OS / éditeurs =====
+.DS_Store
+__MACOSX/
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

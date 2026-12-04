@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:btp="http://example.org/btp-rag/ontology#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+>
+  <owl:ObjectProperty rdf:about="http://example.org/btp-rag/ontology#CONCERNE">
+    <rdfs:comment xml:lang="fr">Une norme porte sur, ou s'applique à, une entité physique ou une procédure.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/btp-rag/ontology#Norm"/>
+    <rdfs:range>
+      <owl:Class rdf:nodeID="cb1c353ccb86594a62657ffb91701058677222813c79f4ee413b319ebd96ad29eb2">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://example.org/btp-rag/ontology#PhysicalEntity"/>
+          <rdf:Description rdf:about="http://example.org/btp-rag/ontology#Procedure"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:range>
+    <skos:altLabel xml:lang="en">applies to</skos:altLabel>
+    <skos:altLabel xml:lang="en">concerns</skos:altLabel>
+    <skos:altLabel xml:lang="en">covers</skos:altLabel>
+    <skos:altLabel xml:lang="en">relates to</skos:altLabel>
+    <skos:altLabel xml:lang="fr">couvre</skos:altLabel>
+    <skos:altLabel xml:lang="fr">est applicable à</skos:altLabel>
+    <skos:altLabel xml:lang="fr">porte sur</skos:altLabel>
+    <skos:altLabel xml:lang="fr">s'applique à</skos:altLabel>
+    <skos:altLabel xml:lang="fr">traite de</skos:altLabel>
+    <skos:altLabel xml:lang="fr">vise</skos:altLabel>
+    <skos:prefLabel xml:lang="fr">concerne</skos:prefLabel>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://example.org/btp-rag/ontology#EST_CLASSE_DANS">
+    <rdfs:comment xml:lang="fr">Classement : une entité physique appartient à une classe ou catégorie de performance.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/btp-rag/ontology#PhysicalEntity"/>
+    <rdfs:range rdf:resource="http://example.org/btp-rag/ontology#Characteristic"/>
+    <skos:altLabel xml:lang="en">belongs to class</skos:altLabel>
+    <skos:altLabel xml:lang="en">is classified as</skos:altLabel>
+    <skos:altLabel xml:lang="en">is of class</skos:altLabel>
+    <skos:altLabel xml:lang="en">is rated</skos:altLabel>
+    <skos:altLabel xml:lang="fr">EST_CLASSÉ_DANS</skos:altLabel>
+    <skos:altLabel xml:lang="fr">appartient à la classe</skos:altLabel>
+    <skos:altLabel xml:lang="fr">est de catégorie</skos:altLabel>
+    <skos:altLabel xml:lang="fr">est de classe</skos:altLabel>
+    <skos:altLabel xml:lang="fr">relève de la catégorie</skos:altLabel>
+    <skos:prefLabel xml:lang="fr">est classé dans</skos:prefLabel>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://example.org/btp-rag/ontology#EST_COMPOSE_DE">
+    <rdfs:comment xml:lang="fr">Composition matérielle : une entité physique est constituée d'autres entités physiques.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/btp-rag/ontology#PhysicalEntity"/>
+    <rdfs:range rdf:resource="http://example.org/btp-rag/ontology#PhysicalEntity"/>
+    <skos:altLabel xml:lang="en">consists of</skos:altLabel>
+    <skos:altLabel xml:lang="en">is composed of</skos:altLabel>
+    <skos:altLabel xml:lang="en">is made from</skos:altLabel>
+    <skos:altLabel xml:lang="en">is made of</skos:altLabel>
+    <skos:altLabel xml:lang="fr">EST_COMPOSÉ_DE</skos:altLabel>
+    <skos:altLabel xml:lang="fr">est constitué de</skos:altLabel>
+    <skos:altLabel xml:lang="fr">est fabriqué en</skos:altLabel>
+    <skos:altLabel xml:lang="fr">est fait de</skos:altLabel>
+    <skos:altLabel xml:lang="fr">est réalisé en</skos:altLabel>
+    <skos:prefLabel xml:lang="fr">est composé de</skos:prefLabel>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://example.org/btp-rag/ontology#EXIGE">
+    <rdfs:comment xml:lang="fr">Une norme impose une caractéristique ou une performance.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/btp-rag/ontology#Norm"/>
+    <rdfs:range rdf:resource="http://example.org/btp-rag/ontology#Characteristic"/>
+    <skos:altLabel xml:lang="en">mandates</skos:altLabel>
+    <skos:altLabel xml:lang="en">needs</skos:altLabel>
+    <skos:altLabel xml:lang="en">requires</skos:altLabel>
+    <skos:altLabel xml:lang="en">sets</skos:altLabel>
+    <skos:altLabel xml:lang="en">specifies</skos:altLabel>
+    <skos:altLabel xml:lang="fr">demande</skos:altLabel>
+    <skos:altLabel xml:lang="fr">fixe</skos:altLabel>
+    <skos:altLabel xml:lang="fr">impose</skos:altLabel>
+    <skos:altLabel xml:lang="fr">nécessite</skos:altLabel>
+    <skos:altLabel xml:lang="fr">prescrit</skos:altLabel>
+    <skos:altLabel xml:lang="fr">requiert</skos:altLabel>
+    <skos:altLabel xml:lang="fr">stipule</skos:altLabel>
+    <skos:prefLabel xml:lang="fr">exige</skos:prefLabel>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://example.org/btp-rag/ontology#A_POUR_PARTIE">
+    <rdfs:comment xml:lang="fr">Décomposition d'un document : une norme comprend des parties ou des sous-normes (ex. un DTU et ses parties P1-1, P1-2).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/btp-rag/ontology#Norm"/>
+    <rdfs:range rdf:resource="http://example.org/btp-rag/ontology#Norm"/>
+    <skos:altLabel xml:lang="en">comprises</skos:altLabel>
+    <skos:altLabel xml:lang="en">contains</skos:altLabel>
+    <skos:altLabel xml:lang="en">includes</skos:altLabel>
+    <skos:altLabel xml:lang="en">is divided into</skos:altLabel>
+    <skos:altLabel xml:lang="fr">comporte les parties</skos:altLabel>
+    <skos:altLabel xml:lang="fr">comprend</skos:altLabel>
+    <skos:altLabel xml:lang="fr">contient</skos:altLabel>
+    <skos:altLabel xml:lang="fr">englobe</skos:altLabel>
+    <skos:altLabel xml:lang="fr">est divisé en</skos:altLabel>
+    <skos:altLabel xml:lang="fr">se décompose en</skos:altLabel>
+    <skos:prefLabel xml:lang="fr">a pour partie</skos:prefLabel>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://example.org/btp-rag/ontology#PRESENTE">
+    <rdfs:comment xml:lang="fr">Attribution : une entité physique possède une caractéristique (sans idée de seuil atteint).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/btp-rag/ontology#PhysicalEntity"/>
+    <rdfs:range rdf:resource="http://example.org/btp-rag/ontology#Characteristic"/>
+    <skos:altLabel xml:lang="en">exhibits</skos:altLabel>
+    <skos:altLabel xml:lang="en">features</skos:altLabel>
+    <skos:altLabel xml:lang="en">possesses</skos:altLabel>
+    <skos:altLabel xml:lang="fr">a pour caractéristique</skos:altLabel>
+    <skos:altLabel xml:lang="fr">dispose de</skos:altLabel>
+    <skos:altLabel xml:lang="fr">offre</skos:altLabel>
+    <skos:altLabel xml:lang="fr">possède</skos:altLabel>
+    <skos:prefLabel xml:lang="fr">présente</skos:prefLabel>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://example.org/btp-rag/ontology#PREVIENT">
+    <rdfs:comment xml:lang="fr">Une procédure ou un équipement évite ou limite un risque, avant qu'il ne survienne.</rdfs:comment>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="cbc5f01505498d4b37aa4bcbf22e9cbad3d0b5db4a2f648edeb76bf4cc2435d71b">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://example.org/btp-rag/ontology#Procedure"/>
+          <rdf:Description rdf:about="http://example.org/btp-rag/ontology#Equipment"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+    <rdfs:range rdf:resource="http://example.org/btp-rag/ontology#Risk"/>
+    <skos:altLabel xml:lang="en">avoids</skos:altLabel>
+    <skos:altLabel xml:lang="en">mitigates</skos:altLabel>
+    <skos:altLabel xml:lang="en">prevents</skos:altLabel>
+    <skos:altLabel xml:lang="en">protects against</skos:altLabel>
+    <skos:altLabel xml:lang="fr">PRÉVIENT</skos:altLabel>
+    <skos:altLabel xml:lang="fr">empêche</skos:altLabel>
+    <skos:altLabel xml:lang="fr">limite le risque de</skos:altLabel>
+    <skos:altLabel xml:lang="fr">protège contre</skos:altLabel>
+    <skos:altLabel xml:lang="fr">prévient le risque</skos:altLabel>
+    <skos:altLabel xml:lang="fr">évite</skos:altLabel>
+    <skos:prefLabel xml:lang="fr">prévient</skos:prefLabel>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://example.org/btp-rag/ontology#REQUIERT">
+    <rdfs:comment xml:lang="fr">Une procédure nécessite une entité physique ou une autre procédure.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/btp-rag/ontology#Procedure"/>
+    <rdfs:range>
+      <owl:Class rdf:nodeID="cb22bf601cd176c1319fc72706c2c9df6ae4a1e26df036d44f6f0b0b79560c32e23">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://example.org/btp-rag/ontology#PhysicalEntity"/>
+          <rdf:Description rdf:about="http://example.org/btp-rag/ontology#Procedure"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:range>
+    <skos:altLabel xml:lang="en">involves</skos:altLabel>
+    <skos:altLabel xml:lang="en">needs</skos:altLabel>
+    <skos:altLabel xml:lang="en">requires</skos:altLabel>
+    <skos:altLabel xml:lang="en">uses</skos:altLabel>
+    <skos:altLabel xml:lang="fr">a besoin de</skos:altLabel>
+    <skos:altLabel xml:lang="fr">demande</skos:altLabel>
+    <skos:altLabel xml:lang="fr">emploie</skos:altLabel>
+    <skos:altLabel xml:lang="fr">implique</skos:altLabel>
+    <skos:altLabel xml:lang="fr">nécessite</skos:altLabel>
+    <skos:altLabel xml:lang="fr">utilise</skos:altLabel>
+    <skos:prefLabel xml:lang="fr">requiert</skos:prefLabel>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://example.org/btp-rag/ontology#EST_RESPONSABLE_DE">
+    <rdfs:comment xml:lang="fr">Un acteur a la charge d'une procédure ou d'un risque (obligation de mise en oeuvre, de prévention, d'évaluation).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/btp-rag/ontology#Actor"/>
+    <rdfs:range>
+      <owl:Class rdf:nodeID="cb167649d15bcc2ba10fdf9c6cd8779f64b5a868947c48048f65720438bac448c84">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://example.org/btp-rag/ontology#Procedure"/>
+          <rdf:Description rdf:about="http://example.org/btp-rag/ontology#Risk"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:range>
+    <skos:altLabel xml:lang="en">ensures</skos:altLabel>
+    <skos:altLabel xml:lang="en">is accountable for</skos:altLabel>
+    <skos:altLabel xml:lang="en">is in charge of</skos:altLabel>
+    <skos:altLabel xml:lang="en">is responsible for</skos:altLabel>
+    <skos:altLabel xml:lang="fr">a la charge de</skos:altLabel>
+    <skos:altLabel xml:lang="fr">assure</skos:altLabel>
+    <skos:altLabel xml:lang="fr">doit assurer</skos:altLabel>
+    <skos:altLabel xml:lang="fr">doit mettre en oeuvre</skos:altLabel>
+    <skos:altLabel xml:lang="fr">est chargé de</skos:altLabel>
+    <skos:altLabel xml:lang="fr">incombe à</skos:altLabel>
+    <skos:prefLabel xml:lang="fr">est responsable de</skos:prefLabel>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://example.org/btp-rag/ontology#DOIT_RESPECTER">
+    <rdfs:comment xml:lang="fr">Une entité physique, une procédure ou un acteur doit se conformer à une norme ou à une réglementation.</rdfs:comment>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="cbe8f75f688cc7f498cb1a7785bb736ca8ba2917df7dc4ef17bffa1a4f051f6d9e">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://example.org/btp-rag/ontology#PhysicalEntity"/>
+          <rdf:Description rdf:about="http://example.org/btp-rag/ontology#Procedure"/>
+          <rdf:Description rdf:about="http://example.org/btp-rag/ontology#Actor"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+    <rdfs:range rdf:resource="http://example.org/btp-rag/ontology#Norm"/>
+    <skos:altLabel xml:lang="en">complies with</skos:altLabel>
+    <skos:altLabel xml:lang="en">conforms to</skos:altLabel>
+    <skos:altLabel xml:lang="en">must comply with</skos:altLabel>
+    <skos:altLabel xml:lang="en">must conform to</skos:altLabel>
+    <skos:altLabel xml:lang="en">shall comply with</skos:altLabel>
+    <skos:altLabel xml:lang="fr">doit respecter la norme</skos:altLabel>
+    <skos:altLabel xml:lang="fr">est conforme à</skos:altLabel>
+    <skos:altLabel xml:lang="fr">est soumis à</skos:altLabel>
+    <skos:altLabel xml:lang="fr">respecte</skos:altLabel>
+    <skos:altLabel xml:lang="fr">se conforme à</skos:altLabel>
+    <skos:prefLabel xml:lang="fr">doit respecter</skos:prefLabel>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://example.org/btp-rag/ontology#PROVOQUE">
+    <rdfs:comment xml:lang="fr">Relation de cause à effet vers un risque (y compris d'un risque vers un autre).</rdfs:comment>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="cb101a8e11f0feccefaed8a5acc429db8ccc62910caaa65604546f744f0f84b3f6d">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://example.org/btp-rag/ontology#PhysicalEntity"/>
+          <rdf:Description rdf:about="http://example.org/btp-rag/ontology#Procedure"/>
+          <rdf:Description rdf:about="http://example.org/btp-rag/ontology#Risk"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+    <rdfs:range rdf:resource="http://example.org/btp-rag/ontology#Risk"/>
+    <skos:altLabel xml:lang="en">causes</skos:altLabel>
+    <skos:altLabel xml:lang="en">leads to</skos:altLabel>
+    <skos:altLabel xml:lang="en">results in</skos:altLabel>
+    <skos:altLabel xml:lang="en">triggers</skos:altLabel>
+    <skos:altLabel xml:lang="fr">cause</skos:altLabel>
+    <skos:altLabel xml:lang="fr">conduit à</skos:altLabel>
+    <skos:altLabel xml:lang="fr">entraîne</skos:altLabel>
+    <skos:altLabel xml:lang="fr">est à l'origine de</skos:altLabel>
+    <skos:altLabel xml:lang="fr">génère</skos:altLabel>
+    <skos:altLabel xml:lang="fr">peut provoquer</skos:altLabel>
+    <skos:prefLabel xml:lang="fr">provoque</skos:prefLabel>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://example.org/btp-rag/ontology#ATTEINT">
+    <rdfs:comment xml:lang="fr">Une entité physique atteint un niveau de caractéristique ou de performance.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/btp-rag/ontology#PhysicalEntity"/>
+    <rdfs:range rdf:resource="http://example.org/btp-rag/ontology#Characteristic"/>
+    <skos:altLabel xml:lang="en">achieves</skos:altLabel>
+    <skos:altLabel xml:lang="en">attains</skos:altLabel>
+    <skos:altLabel xml:lang="en">reaches</skos:altLabel>
+    <skos:altLabel xml:lang="fr">A_ATTEINT</skos:altLabel>
+    <skos:altLabel xml:lang="fr">a atteint</skos:altLabel>
+    <skos:altLabel xml:lang="fr">atteignent</skos:altLabel>
+    <skos:altLabel xml:lang="fr">obtient</skos:altLabel>
+    <skos:prefLabel xml:lang="fr">atteint</skos:prefLabel>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://example.org/btp-rag/ontology#AMELIORE">
+    <rdfs:comment xml:lang="fr">Une entité physique ou une procédure améliore une caractéristique.</rdfs:comment>
+    <rdfs:domain>
+      <owl:Class rdf:nodeID="cb17550623acda50748eb7f40b1c07c51933934a3a6218a75828a66ff8576998149">
+        <owl:unionOf rdf:parseType="Collection">
+          <rdf:Description rdf:about="http://example.org/btp-rag/ontology#PhysicalEntity"/>
+          <rdf:Description rdf:about="http://example.org/btp-rag/ontology#Procedure"/>
+        </owl:unionOf>
+      </owl:Class>
+    </rdfs:domain>
+    <rdfs:range rdf:resource="http://example.org/btp-rag/ontology#Characteristic"/>
+    <skos:altLabel xml:lang="en">enhances</skos:altLabel>
+    <skos:altLabel xml:lang="en">improves</skos:altLabel>
+    <skos:altLabel xml:lang="en">increases</skos:altLabel>
+    <skos:altLabel xml:lang="fr">AMÉLIORE</skos:altLabel>
+    <skos:altLabel xml:lang="fr">accroît</skos:altLabel>
+    <skos:altLabel xml:lang="fr">augmente</skos:altLabel>
+    <skos:altLabel xml:lang="fr">optimise</skos:altLabel>
+    <skos:altLabel xml:lang="fr">renforce</skos:altLabel>
+    <skos:prefLabel xml:lang="fr">améliore</skos:prefLabel>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="http://example.org/btp-rag/ontology#INCLUT">
+    <rdfs:comment xml:lang="fr">Inclusion procédurale : une procédure comprend une sous-procédure ou une étape.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/btp-rag/ontology#Procedure"/>
+    <rdfs:range rdf:resource="http://example.org/btp-rag/ontology#Procedure"/>
+    <skos:altLabel xml:lang="en">comprises</skos:altLabel>
+    <skos:altLabel xml:lang="en">contains</skos:altLabel>
+    <skos:altLabel xml:lang="en">includes</skos:altLabel>
+    <skos:altLabel xml:lang="fr">comprend</skos:altLabel>
+    <skos:altLabel xml:lang="fr">contient</skos:altLabel>
+    <skos:altLabel xml:lang="fr">englobe</skos:altLabel>
+    <skos:prefLabel xml:lang="fr">inclut</skos:prefLabel>
+  </owl:ObjectProperty>
+  <owl:Ontology rdf:about="http://example.org/btp-rag/ontology">
+    <rdfs:comment xml:lang="fr">Ontologie de référence du graphe de connaissances. Elle fait autorité sur le profil de domaine YAML : tout triplet dont la relation, ou dont les types de tête et de queue, ne respectent pas ce fichier est écarté avant écriture dans Neo4j. Fichier en lecture seule : son empreinte SHA-256 est vérifiée au démarrage ; toute modification passe par une nouvelle version.</rdfs:comment>
+    <rdfs:label xml:lang="fr">Ontologie stricte du domaine BTP (Bâtiment et Travaux Publics)</rdfs:label>
+    <owl:versionIRI rdf:resource="http://example.org/btp-rag/ontology/0.2.0"/>
+    <owl:versionInfo>0.2.0-draft</owl:versionInfo>
+  </owl:Ontology>
+  <owl:ObjectProperty rdf:about="http://example.org/btp-rag/ontology#CORRIGE">
+    <rdfs:comment xml:lang="fr">Une procédure remédie à un risque déjà réalisé : désordre, pathologie, sinistre (réparation, traitement).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/btp-rag/ontology#Procedure"/>
+    <rdfs:range rdf:resource="http://example.org/btp-rag/ontology#Risk"/>
+    <skos:altLabel xml:lang="en">corrects</skos:altLabel>
+    <skos:altLabel xml:lang="en">fixes</skos:altLabel>
+    <skos:altLabel xml:lang="en">remedies</skos:altLabel>
+    <skos:altLabel xml:lang="en">repairs</skos:altLabel>
+    <skos:altLabel xml:lang="en">treats</skos:altLabel>
+    <skos:altLabel xml:lang="fr">remédie à</skos:altLabel>
+    <skos:altLabel xml:lang="fr">réhabilite</skos:altLabel>
+    <skos:altLabel xml:lang="fr">répare</skos:altLabel>
+    <skos:altLabel xml:lang="fr">résout</skos:altLabel>
+    <skos:altLabel xml:lang="fr">traite le désordre</skos:altLabel>
+    <skos:prefLabel xml:lang="fr">corrige</skos:prefLabel>
+  </owl:ObjectProperty>
+  <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#prefLabel"/>
+  <owl:AllDisjointClasses rdf:nodeID="cb1297174596693541a5a9c542dae895b6b31c2d14c1d579a7e2c56c3e4a838fedc">
+    <owl:members rdf:parseType="Collection">
+      <rdf:Description rdf:about="http://example.org/btp-rag/ontology#Material"/>
+      <rdf:Description rdf:about="http://example.org/btp-rag/ontology#StructuralElement"/>
+      <rdf:Description rdf:about="http://example.org/btp-rag/ontology#Equipment"/>
+      <rdf:Description rdf:about="http://example.org/btp-rag/ontology#Norm"/>
+      <rdf:Description rdf:about="http://example.org/btp-rag/ontology#Risk"/>
+      <rdf:Description rdf:about="http://example.org/btp-rag/ontology#Procedure"/>
+      <rdf:Description rdf:about="http://example.org/btp-rag/ontology#Characteristic"/>
+      <rdf:Description rdf:about="http://example.org/btp-rag/ontology#Actor"/>
+    </owl:members>
+  </owl:AllDisjointClasses>
+  <owl:AnnotationProperty rdf:about="http://example.org/btp-rag/ontology#isAbstract">
+    <rdfs:comment xml:lang="fr">Vrai : classe de regroupement, jamais assignable comme type d'une entité.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  </owl:AnnotationProperty>
+  <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#example"/>
+  <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#altLabel"/>
+  <owl:Class rdf:about="http://example.org/btp-rag/ontology#Characteristic">
+    <rdfs:comment xml:lang="fr">Propriété mesurable ou classe de performance : résistance, classe d'exposition, tenue au feu, valeur seuil, catégorie.</rdfs:comment>
+    <skos:altLabel xml:lang="en">Characteristic</skos:altLabel>
+    <skos:altLabel xml:lang="en">Class</skos:altLabel>
+    <skos:altLabel xml:lang="en">Performance</skos:altLabel>
+    <skos:altLabel xml:lang="en">Property</skos:altLabel>
+    <skos:altLabel xml:lang="en">Rating</skos:altLabel>
+    <skos:altLabel xml:lang="en">Threshold</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Caractéristique</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Catégorie</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Classe</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Exigence de performance</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Performance</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Propriété</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Seuil</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Valeur</skos:altLabel>
+    <skos:example xml:lang="fr">Classe d'exposition XC1</skos:example>
+    <skos:example xml:lang="fr">Résistance au feu R60</skos:example>
+    <skos:example xml:lang="fr">Résistance à la compression de 25 MPa</skos:example>
+    <skos:prefLabel xml:lang="fr">Caractéristique / performance</skos:prefLabel>
+  </owl:Class>
+  <owl:Class rdf:about="http://example.org/btp-rag/ontology#Norm">
+    <rdfs:comment xml:lang="fr">Document normatif ou réglementaire de référence : DTU, Eurocode, norme NF EN ou ISO, arrêté, code du travail, règle professionnelle.</rdfs:comment>
+    <skos:altLabel xml:lang="en">Code</skos:altLabel>
+    <skos:altLabel xml:lang="en">Norm</skos:altLabel>
+    <skos:altLabel xml:lang="en">Regulation</skos:altLabel>
+    <skos:altLabel xml:lang="en">Specification</skos:altLabel>
+    <skos:altLabel xml:lang="en">Standard</skos:altLabel>
+    <skos:altLabel xml:lang="fr">DTU</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Eurocode</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Loi</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Norme</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Règlement</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Référentiel</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Réglementation</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Texte réglementaire</skos:altLabel>
+    <skos:example xml:lang="fr">Eurocode 2</skos:example>
+    <skos:example xml:lang="fr">NF DTU 23.1</skos:example>
+    <skos:example xml:lang="fr">NF EN 1992</skos:example>
+    <skos:prefLabel xml:lang="fr">Norme / réglementation</skos:prefLabel>
+  </owl:Class>
+  <owl:Class rdf:about="http://example.org/btp-rag/ontology#Equipment">
+    <rdfs:comment xml:lang="fr">Matériel, outillage, engin, échafaudage, coffrage réutilisable, équipement de protection collective ou individuelle.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/btp-rag/ontology#PhysicalEntity"/>
+    <skos:altLabel xml:lang="en">Equipment</skos:altLabel>
+    <skos:altLabel xml:lang="en">Machinery</skos:altLabel>
+    <skos:altLabel xml:lang="en">PPE</skos:altLabel>
+    <skos:altLabel xml:lang="en">Personal protective equipment</skos:altLabel>
+    <skos:altLabel xml:lang="en">Plant</skos:altLabel>
+    <skos:altLabel xml:lang="en">Tool</skos:altLabel>
+    <skos:altLabel xml:lang="fr">EPI</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Echafaudage</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Engin</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Equipement</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Matériel</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Outil</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Outillage</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Équipement de protection</skos:altLabel>
+    <skos:example xml:lang="fr">Banche</skos:example>
+    <skos:example xml:lang="fr">Harnais antichute</skos:example>
+    <skos:example xml:lang="fr">Échafaudage</skos:example>
+    <skos:prefLabel xml:lang="fr">Équipement</skos:prefLabel>
+  </owl:Class>
+  <owl:Class rdf:about="http://example.org/btp-rag/ontology#StructuralElement">
+    <rdfs:comment xml:lang="fr">Partie construite d'un bâtiment ou d'un ouvrage d'art (mur, dalle, poutre, fondation, pont...), distincte du matériau dont elle est faite.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/btp-rag/ontology#PhysicalEntity"/>
+    <skos:altLabel xml:lang="en">Building element</skos:altLabel>
+    <skos:altLabel xml:lang="en">Element</skos:altLabel>
+    <skos:altLabel xml:lang="en">Structural element</skos:altLabel>
+    <skos:altLabel xml:lang="en">Structure</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Ouvrage</skos:altLabel>
+    <skos:altLabel xml:lang="fr">StructuralElement</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Structure</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Élément d'ouvrage</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Élément de structure</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Élément porteur</skos:altLabel>
+    <skos:example xml:lang="fr">Dalle</skos:example>
+    <skos:example xml:lang="fr">Mur banché</skos:example>
+    <skos:example xml:lang="fr">Poutre</skos:example>
+    <skos:prefLabel xml:lang="fr">Ouvrage / élément d'ouvrage</skos:prefLabel>
+  </owl:Class>
+  <owl:Class rdf:about="http://example.org/btp-rag/ontology#Procedure">
+    <rdfs:comment xml:lang="fr">Opération, étape, méthode ou mode opératoire de mise en oeuvre, de contrôle, de prévention ou de réparation.</rdfs:comment>
+    <skos:altLabel xml:lang="en">Method</skos:altLabel>
+    <skos:altLabel xml:lang="en">Operation</skos:altLabel>
+    <skos:altLabel xml:lang="en">Procedure</skos:altLabel>
+    <skos:altLabel xml:lang="en">Process</skos:altLabel>
+    <skos:altLabel xml:lang="en">Step</skos:altLabel>
+    <skos:altLabel xml:lang="en">Works</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Mise en oeuvre</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Mode opératoire</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Méthode</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Opération</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Phase</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Procedure</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Procédé</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Travaux</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Étape</skos:altLabel>
+    <skos:example xml:lang="fr">Coulage du béton</skos:example>
+    <skos:example xml:lang="fr">Mise en place du coffrage</skos:example>
+    <skos:prefLabel xml:lang="fr">Procédure</skos:prefLabel>
+  </owl:Class>
+  <owl:Class rdf:about="http://example.org/btp-rag/ontology#Actor">
+    <rdfs:comment xml:lang="fr">Personne, entreprise ou fonction ayant une obligation ou une responsabilité sur un chantier (employeur, maître d'ouvrage, coordonnateur SPS, entreprise, salarié).</rdfs:comment>
+    <skos:altLabel xml:lang="en">Actor</skos:altLabel>
+    <skos:altLabel xml:lang="en">Client</skos:altLabel>
+    <skos:altLabel xml:lang="en">Contractor</skos:altLabel>
+    <skos:altLabel xml:lang="en">Duty holder</skos:altLabel>
+    <skos:altLabel xml:lang="en">Employer</skos:altLabel>
+    <skos:altLabel xml:lang="en">Manufacturer</skos:altLabel>
+    <skos:altLabel xml:lang="en">Role</skos:altLabel>
+    <skos:altLabel xml:lang="en">Worker</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Acteur</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Chef de chantier</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Coordonnateur SPS</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Employeur</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Entreprise</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Fabricant</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Maître d'oeuvre</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Maître d'ouvrage</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Opérateur</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Rôle</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Salarié</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Travailleur</skos:altLabel>
+    <skos:example xml:lang="fr">Coordonnateur SPS</skos:example>
+    <skos:example xml:lang="fr">Employeur</skos:example>
+    <skos:example xml:lang="fr">Maître d'ouvrage</skos:example>
+    <skos:prefLabel xml:lang="fr">Acteur / rôle</skos:prefLabel>
+  </owl:Class>
+  <owl:Class rdf:about="http://example.org/btp-rag/ontology#Material">
+    <rdfs:comment xml:lang="fr">Matière ou produit de construction (béton, acier, isolant, enduit, mortier...).</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://example.org/btp-rag/ontology#PhysicalEntity"/>
+    <skos:altLabel xml:lang="en">Building material</skos:altLabel>
+    <skos:altLabel xml:lang="en">Material</skos:altLabel>
+    <skos:altLabel xml:lang="en">Product</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Material</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Materiau</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Matériaux</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Produit</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Produit de construction</skos:altLabel>
+    <skos:example xml:lang="fr">Acier HA</skos:example>
+    <skos:example xml:lang="fr">Béton armé</skos:example>
+    <skos:example xml:lang="fr">Isolant thermique</skos:example>
+    <skos:prefLabel xml:lang="fr">Matériau</skos:prefLabel>
+  </owl:Class>
+  <owl:Class rdf:about="http://example.org/btp-rag/ontology#Risk">
+    <rdfs:comment xml:lang="fr">Danger, sinistre, pathologie ou événement redouté pour les personnes ou pour l'ouvrage.</rdfs:comment>
+    <skos:altLabel xml:lang="en">Defect</skos:altLabel>
+    <skos:altLabel xml:lang="en">Failure</skos:altLabel>
+    <skos:altLabel xml:lang="en">Hazard</skos:altLabel>
+    <skos:altLabel xml:lang="en">Risk</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Aléa</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Danger</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Désordre</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Pathologie</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Sinistre</skos:altLabel>
+    <skos:example xml:lang="fr">Amiante</skos:example>
+    <skos:example xml:lang="fr">Chute de hauteur</skos:example>
+    <skos:example xml:lang="fr">Effondrement</skos:example>
+    <skos:prefLabel xml:lang="fr">Risque</skos:prefLabel>
+  </owl:Class>
+  <owl:Class rdf:about="http://example.org/btp-rag/ontology#PhysicalEntity">
+    <btp:isAbstract rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</btp:isAbstract>
+    <rdfs:comment xml:lang="fr">Regroupe tout ce qui existe physiquement sur ou pour un chantier : matériaux, éléments d'ouvrage, équipements. Classe abstraite : l'extracteur doit choisir l'une de ses sous-classes.</rdfs:comment>
+    <skos:altLabel xml:lang="en">Physical entity</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Entité</skos:altLabel>
+    <skos:altLabel xml:lang="fr">Objet physique</skos:altLabel>
+    <skos:prefLabel xml:lang="fr">Entité physique</skos:prefLabel>
+  </owl:Class>
+</rdf:RDF>

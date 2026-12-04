@@ -1,0 +1,60 @@
+# domains/medical.yaml
+#
+# Deuxième profil de domaine, écrit sans toucher une seule ligne de code
+# du pipeline — c'est la preuve que la généricisation fonctionne. Pour
+# basculer dessus : config.ini [domain] active = medical (ou variable
+# d'env BTP_DOMAIN_ACTIVE=medical).
+
+domain_id: medical
+domain_label: "Médecine générale"
+
+target_lang: fr
+
+expert_persona: >-
+  un assistant médical expert, formé sur la littérature clinique et les
+  recommandations de bonnes pratiques (HAS, OMS)
+
+extraction_focus: "Médicaments, Pathologies, Symptômes, et Protocoles de traitement"
+
+entity_types:
+  - name: Drug
+    examples: ["Paracétamol", "Amoxicilline"]
+  - name: Disease
+    examples: ["Hypertension artérielle", "Diabète de type 2"]
+  - name: Symptom
+    examples: ["Fièvre", "Dyspnée"]
+  - name: Treatment
+    examples: ["Chimiothérapie", "Kinésithérapie"]
+
+relation_types:
+  - name: TRAITE
+    domain: Treatment
+    range: Disease
+  - name: PROVOQUE
+    domain: Disease
+    range: Symptom
+  - name: CONTRE_INDIQUE
+  - name: PRESCRIT_POUR
+    domain: Drug
+    range: Disease
+
+# Sites connus comme sources fiables pour ce domaine
+scraper_hub_domains:
+  - "has-sante.fr"
+  - "who.int"
+
+facets:
+  - ""
+  - "définition et physiopathologie"
+  - "recommandations HAS et protocoles"
+  - "symptômes et diagnostic différentiel"
+  - "traitements et contre-indications"
+  - "prévention et suivi"
+
+# Sites de départ pour le scraper (bronze layer). Vérifié en direct le
+# 09/07/2026 — ce sont des hubs institutionnels, pas des pages isolées.
+source_urls:
+  - "https://www.has-sante.fr/jcms/c_2836921/fr/les-recommandations-de-bonne-pratique"
+  - "https://www.has-sante.fr/jcms/fc_2875208/fr/rechercher-une-recommandation-un-avis"
+  - "https://www.has-sante.fr/jcms/fc_1249588/fr/accueil"
+  - "https://www.who.int/publications/who-guidelines"

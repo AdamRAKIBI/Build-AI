@@ -1,0 +1,138 @@
+domain_id: btp
+domain_label: "BTP (Bâtiment et Travaux Publics)"
+
+target_lang: fr
+
+expert_persona: >-
+  un assistant technique expert en construction (BTP — Bâtiment et Travaux
+  Publics), formé sur les normes françaises, européennes et internationales
+  du secteur
+
+extraction_focus: "Matériaux, ouvrages, équipements, Normes (DTU, Eurocode), Risques, Procédures, caractéristiques de performance et acteurs"
+
+# Technical-code regex for the grounding checks. Consumers compile it with
+# IGNORECASE, so the short tokens that collide with ordinary French words
+# ("en 2020", "ce 3") are wrapped in (?-i:...) to stay case-sensitive.
+code_pattern: '\b(?:NF\s+)?(?:DTU|ISO|ATEX|Eurocode|(?-i:EN|CE|CIM|HAS|R\.?))\s*[nN]?[°o]?\s*[\d]+(?:[.\-][\dA-Z]+)*\b'
+
+# ── Lightweight ontology profile ────────────────────────────────────────
+# The strict ontology (ontologies/btp.owl) is the authority on what may enter
+# the knowledge graph. This section can only NARROW it:
+#   - delete a class or relation below to disable it;
+#   - give a relation `domain:` / `range:` (a class name) to restrict it further;
+#   - add `examples:` to help the extractor recognise a class.
+# Anything listed here that the .owl does not define is ignored with a warning:
+# a profile can never widen the ontology. Names must match the .owl identifiers.
+entity_types:
+  - name: Material
+    examples: ["Béton armé", "Isolant thermique"]
+  - name: StructuralElement
+  - name: Equipment
+  - name: Norm
+    examples: ["NF DTU 23.1", "Eurocode 2", "NF EN 1992"]
+  - name: Risk
+    examples: ["Chute de hauteur", "Effondrement", "Amiante"]
+  - name: Procedure
+    examples: ["Coulage du béton", "Mise en place du coffrage"]
+  - name: Characteristic
+  - name: Actor
+
+relation_types:
+  - name: DOIT_RESPECTER
+  - name: EST_COMPOSE_DE
+  - name: PREVIENT
+  - name: CORRIGE
+  - name: PROVOQUE
+  - name: REQUIERT
+  - name: EXIGE
+  - name: INCLUT
+  - name: A_POUR_PARTIE
+  - name: A_POUR_MEMBRE      # new in ontology v0.3.0 (Actor -> Actor composition)
+  - name: ELABORE           # new in ontology v0.3.0 (an actor designs / publishes something)
+  - name: EXCLUT            # new in ontology v0.3.0 (a norm excludes something from its scope)
+  - name: CONCERNE
+  - name: EST_CLASSE_DANS
+  - name: AMELIORE
+  - name: ATTEINT
+  - name: PRESENTE
+  - name: EST_RESPONSABLE_DE
+
+facets:
+  - ""
+  - "définition et concepts de base"
+  - "réglementation normes DTU Eurocode"
+  - "procédures pratiques chantier"
+  - "risques prévention sécurité"
+  - "équipements matériaux mise en oeuvre"
+
+blocked_domains:
+  - "hse.gov.uk"
+  - "osha.gov"
+  - "cdc.gov"
+
+scraper_content_signals:
+  - "/btp"
+  - "/dtu"
+  - "/eurocode"
+  - "/fascicule"
+
+# Sites connus comme sources fiables de contenu technique BTP
+scraper_hub_domains:
+  - "dispositif-rexbp.com"
+  - "oppbtp.com"
+  - "inrs.fr"
+  - "preventionbtp.fr"
+  - "cibse.org"
+  - "batirama.com"
+  - "toutsurlebeton.fr"
+  - "batiweb.com"
+  - "batiadvisor.fr"
+  - "infociments.fr"
+  - "obat.fr"
+  - "ffbatiment.fr"
+  - "codifab.fr"
+  - "guide-toiture.com"
+  - "cerema.fr"
+  - "programmeprofeel.fr"
+  - "programmepacte.fr"
+  - "evaluation.cstb.fr"
+  - "cticm.com"
+  - "qualiteconstruction.com"
+  - "proreno.fr"
+
+source_urls:
+  # === FRANÇAIS ===
+  - "https://www.inrs.fr/metiers/btp.html"
+  - "https://www.inrs.fr/publications/fiches-solutions.html"
+  - "https://www.inrs.fr/demarche/evaluation-risques-professionnels/publications-liens-utiles.html"
+  - "https://www.preventionbtp.fr/ressources/documentation/ouvrage"
+  - "https://www.preventionbtp.fr/liste/documentation/guides"
+  - "https://www.oppbtp.com/"
+
+  # DTU / NORMES BÉTON
+  - "https://www.batirama.com/article/12088-nf-dtu-21-execution-des-ouvrages-en-beton.html"
+  - "https://www.toutsurlebeton.fr/le-ba-ba-du-beton/le-dtu-21-la-norme-dexecution-des-ouvrages-en-beton/"
+  - "https://www.batiweb.com/actualites/vie-pratique/dtu-21-beton-arme-guide-complet-46519"
+  - "https://www.batiadvisor.fr/dtu-21-execution-des-ouvrages-en-beton/"
+  - "https://www.infociments.fr/"
+
+  # Autres familles de DTU (charpente bois, couverture, plâtrerie)
+  - "https://www.obat.fr/blog/nf-dtu/"
+  - "https://www.obat.fr/blog/dtu-31-1-normes-ossatures-bois/"
+  - "https://www.ffbatiment.fr/revues-guides/guides/nf-dtu-metiers-batiment"
+  - "https://www.codifab.fr/uploads/media/61af7e854ee1a/guide-dapplication-codifab-du-dtu-31-2.pdf"
+  - "https://www.guide-toiture.com/information-toiture/normes-reglementation-toiture/"
+
+  # === ANGLAIS ===
+  - "https://www.cibse.org/knowledge-research/knowledge-resources/engineering-guidance/cibse-knowledge-series/"
+
+  # === INTERNATIONAL (normes) ===
+  - "https://eurocodes.jrc.ec.europa.eu/publications"
+
+    # === PATHOLOGIES BÂTIMENT (AQC) — riche en photos annotées et schémas ===
+  - "https://programmeprofeel.fr/ressources/"
+  - "https://catalogue.programmepacte.fr/"
+  - "https://qualiteconstruction.com/centre-de-ressources/"
+  
+  # === INFRASTRUCTURES & OUVRAGES D'ART ===
+  - "https://www.cerema.fr/fr/activites/infrastructures-transport/ouvrages-art"

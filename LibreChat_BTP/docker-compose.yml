@@ -1,0 +1,75 @@
+version: '3.4'
+
+services:
+  api:
+    image: ghcr.io/danny-avila/librechat-dev:latest
+    container_name: LibreChat-API
+    ports:
+      - "${PORT}:${PORT}"
+    depends_on:
+      - mongodb
+      - meilisearch
+      - vectordb
+    restart: always
+    user: "${UID}:${GID}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - HOST=0.0.0.0
+      - MONGO_URI=mongodb://mongodb:27017/LibreChat
+      - MEILI_HOST=http://meilisearch:7700
+      - RAG_PORT=${RAG_PORT:-8000}
+      - RAG_API_URL=http://host.docker.internal:8080
+    volumes:
+      - type: bind
+        source: ./.env
+        target: /app/.env
+      - ./librechat.yaml:/app/librechat.yaml
+      - ./images:/app/client/public/images
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+
+  mongodb:
+    container_name: chat-mongodb
+    image: mongo:8.0.17
+    restart: always
+    user: "${UID}:${GID}"
+    volumes:
+      - mongodb_data:/data/db
+    command: mongod --noauth
+
+  meilisearch:
+    container_name: chat-meilisearch
+    image: getmeili/meilisearch:v1.12.3
+    restart: always
+
+    # 🔑 DO NOT set user on Windows / WSL
+    # user: "${UID}:${GID}"
+
+    stop_grace_period: 30s
+
+    environment:
+      - MEILI_HOST=http://meilisearch:7700
+      - MEILI_NO_ANALYTICS=true
+      - MEILI_MASTER_KEY=${MEILI_MASTER_KEY}
+      - MEILI_MAX_INDEXING_MEMORY=512MiB
+
+    volumes:
+      # ✅ Named volume instead of Windows bind mount
+      - meili_data:/meili_data
+
+  vectordb:
+    container_name: chat-vectordb
+    image: pgvector/pgvector:0.8.0-pg15-trixie
+    environment:
+      - POSTGRES_DB=mydatabase
+      - POSTGRES_USER=myuser
+      - POSTGRES_PASSWORD=mypassword
+    restart: always
+    volumes:
+      - pgdata2:/var/lib/postgresql/data
+
+volumes:
+  pgdata2:
+  mongodb_data:
+  meili_data:
