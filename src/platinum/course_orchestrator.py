@@ -353,9 +353,10 @@ class EnhancedCourseOrchestrator:
 
     def __init__(self, config: dict = None):
         cfg = config or {}
-        self.base_dir = os.path.abspath(
-            cfg.get("output_dir", "./course_outputs")
-        )
+        self.base_dir = str(CONFIG.resolve(
+            cfg.get("output_dir")
+            or CONFIG.get_path("course_generator", "output_base_dir", fallback="course_outputs")
+        ))
         os.makedirs(self.base_dir, exist_ok=True)
 
         self.retriever  = EnhancedKnowledgeRetrieverAgent(

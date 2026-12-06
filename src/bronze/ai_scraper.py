@@ -21,6 +21,11 @@ from src.core.mongo_manager import MONGO_CORE
 from src.core.file_manager import compute_sha256
 from src.core.llm_client import LLM_CORE
 
+# Temporary PDF downloads (deleted once read). Anchored on the project root
+# rather than the current working directory.
+TEMP_DOWNLOAD_DIR = CONFIG.get_path("paths", "temp_download_dir", fallback="data/tmp")
+os.makedirs(TEMP_DOWNLOAD_DIR, exist_ok=True)
+
 # ==========================================================
 # 1. URL CONTENT SCORER
 # ==========================================================
@@ -378,7 +383,7 @@ class InteractiveBrowserToolkit(Toolkit):
                     )}
                     r = _requests.get(url, headers=headers, timeout=30, stream=True)
                     r.raise_for_status()
-                    save_path = f"temp_{uuid.uuid4().hex}.pdf"
+                    save_path = str(TEMP_DOWNLOAD_DIR / f"temp_{uuid.uuid4().hex}.pdf")
                     with open(save_path, "wb") as f:
                         for chunk in r.iter_content(chunk_size=8192):
                             f.write(chunk)
@@ -459,7 +464,7 @@ class InteractiveBrowserToolkit(Toolkit):
                     )}
                     r = _requests.get(pdf_links[0], headers=headers, timeout=30, stream=True)
                     r.raise_for_status()
-                    save_path = f"temp_{uuid.uuid4().hex}.pdf"
+                    save_path = str(TEMP_DOWNLOAD_DIR / f"temp_{uuid.uuid4().hex}.pdf")
                     with open(save_path, "wb") as f:
                         for chunk in r.iter_content(chunk_size=8192):
                             f.write(chunk)
@@ -692,7 +697,7 @@ class InteractiveBrowserToolkit(Toolkit):
                     with self.page.expect_download(timeout=30000) as dl_info:
                         self.page.goto(url, wait_until="commit")
                     dl = dl_info.value
-                    save_path = f"temp_{uuid.uuid4().hex}_{dl.suggested_filename}"
+                    save_path = str(TEMP_DOWNLOAD_DIR / f"temp_{uuid.uuid4().hex}_{dl.suggested_filename}")
                     dl.save_as(save_path)
                     self.downloaded_files.append(save_path)
                     return f"SUCCESS: Direct PDF downloaded to {save_path}. Use 'read_downloaded_pdf'."
@@ -804,7 +809,7 @@ class InteractiveBrowserToolkit(Toolkit):
                         }}""")
 
             dl = dl_info.value
-            save_path = f"temp_{uuid.uuid4().hex}_{dl.suggested_filename}"
+            save_path = str(TEMP_DOWNLOAD_DIR / f"temp_{uuid.uuid4().hex}_{dl.suggested_filename}")
             dl.save_as(save_path)
             self.downloaded_files.append(save_path)
             return f"SUCCESS: Downloaded file to {save_path}."
@@ -937,9 +942,7 @@ class InteractiveBrowserToolkit(Toolkit):
         # Where extracted PDF images are saved — silver/image_processor.py
         # reads from here. Configurable so deployments can point it at a
         # persistent volume.
-        from pathlib import Path
-        _raw_images_cfg = CONFIG.get("paths", "raw_images_dir")
-        images_dir = CONFIG.get_path("paths", "raw_images_dir") if _raw_images_cfg else Path("data") / "raw" / "images"
+        images_dir = CONFIG.get_path("paths", "raw_images_dir", fallback="data/raw/images")
         doc_slug = re.sub(r"[^a-zA-Z0-9_-]", "_", os.path.basename(last_file))[:60]
 
         MIN_IMG_DIM = CONFIG.getint("vlm", "min_image_dimension", fallback=200)

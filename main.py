@@ -42,7 +42,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.mount("/static", StaticFiles(directory="static"), name="static")
+STATIC_DIR = CONFIG.resolve("static")
+os.makedirs(STATIC_DIR, exist_ok=True)
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 # ==========================================================
 # MODELS
@@ -314,7 +316,7 @@ async def course_chat(request: ChatRequest, current_user: dict = Depends(get_cur
         
         try:
             timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-            output_base_dir = CONFIG.get('course_generator', 'output_base_dir', fallback='./course_outputs')
+            output_base_dir = str(CONFIG.get_path('course_generator', 'output_base_dir', fallback='course_outputs'))
             # Sanitized rather than a plain space replace — see
             # sanitize_for_filename's docstring for why: a subject
             # containing any of \ / : * ? " < > | (a colon, in the case
@@ -411,8 +413,7 @@ async def course_download(filename: str):
     if not filename.endswith(allowed_extensions):
         raise HTTPException(status_code=403, detail="Access denied")
 
-    output_base_dir = CONFIG.get('course_generator', 'output_base_dir', fallback='./course_outputs')
-    base_dir = os.path.abspath(output_base_dir)
+    base_dir = str(CONFIG.get_path('course_generator', 'output_base_dir', fallback='course_outputs'))
 
     # filename may come in as an absolute path (Windows) or relative — resolve
     # both against the base dir the same way

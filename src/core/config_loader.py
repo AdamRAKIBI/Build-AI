@@ -22,6 +22,7 @@ class ConfigLoader:
         current_file = Path(__file__).resolve()
         # Go up 3 levels to find project root (src/core/ -> src/ -> root)
         project_root = current_file.parent.parent.parent
+        self.project_root = project_root
         
         # Handle Environment specific configs (e.g., config.development.ini)
         env = os.getenv("BTP_ENV", "development")
@@ -113,14 +114,21 @@ class ConfigLoader:
                 return fallback
         return fallback
     
-    def get_path(self, section: str, key: str) -> Path:
-        val = self.get(section, key)
-        if not val:
-            return Path(".") 
-        path_obj = Path(val)
+    def resolve(self, value) -> Path:
+        """Absolute path for `value`: kept as is if already absolute,
+        otherwise anchored on the folder holding config.ini (the project
+        root) - never on the current working directory, so the code works
+        whatever folder it is launched from or renamed to."""
+        path_obj = Path(value)
         if not path_obj.is_absolute():
-            return self.config_path.parent / path_obj
-        return path_obj
+            path_obj = self.config_path.parent / path_obj
+        return path_obj.resolve()
+
+    def get_path(self, section: str, key: str, fallback=None) -> Path:
+        val = self.get(section, key) or fallback
+        if not val:
+            return self.config_path.parent
+        return self.resolve(val)
     
     def getfloat(self, section: str, key: str, fallback=None):
         value = self.get(section, key)

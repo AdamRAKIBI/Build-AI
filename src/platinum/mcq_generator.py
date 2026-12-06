@@ -33,7 +33,9 @@ from src.platinum.rag_qa import _flag_ungrounded_codes, _parse_knowledge_blocks,
 # CONFIGURATION
 # ==========================================================
 
-PDF_OUTPUT_DIR = "static/pdfs"
+# Served by main.py's /static mount, which points at <project root>/static.
+PDF_URL_PATH = "static/pdfs"
+PDF_OUTPUT_DIR = str(CONFIG.resolve(PDF_URL_PATH))
 os.makedirs(PDF_OUTPUT_DIR, exist_ok=True)
 
 API_BASE_URL = "http://localhost:8080"
@@ -134,7 +136,7 @@ def generate_student_pdf(topic: str, exam_data: List[Dict]) -> str | None:
         filename  = f"exam_{uuid.uuid4().hex[:8]}.pdf"
         file_path = os.path.join(PDF_OUTPUT_DIR, filename)
         pdf.output(file_path)
-        return f"{API_BASE_URL}/{PDF_OUTPUT_DIR}/{filename}"
+        return f"{API_BASE_URL}/{PDF_URL_PATH}/{filename}"
 
     except Exception as e:
         logging.error(f"❌ PDF generation failed: {e}")

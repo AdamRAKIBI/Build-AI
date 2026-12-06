@@ -29,8 +29,7 @@ def _find_course_output_dir() -> Path:
     past runs live. Falls back to the orchestrator's hardcoded default
     ("./course_outputs") if the key was never explicitly set.
     """
-    configured = CONFIG.get("course", "output_dir", fallback="./course_outputs")
-    return Path(configured).resolve()
+    return CONFIG.get_path("course_generator", "output_base_dir", fallback="course_outputs")
 
 
 def collect_past_subjects(course_output_dir: Path) -> list[dict]:
