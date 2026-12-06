@@ -33,7 +33,6 @@ services:
     container_name: chat-mongodb
     image: mongo:8.0.17
     restart: always
-    user: "${UID}:${GID}"
     volumes:
       - mongodb_data:/data/db
     command: mongod --noauth
