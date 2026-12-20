@@ -26,7 +26,7 @@ endpoints:
       models:
         default: ["course-generator"]
         fetch: false
-      titleConvo: true
+      titleConvo: false
       titleModel: "course-generator"
       summarize: false
       forcePrompt: false
@@ -40,7 +40,7 @@ endpoints:
       models:
         default: ["mcq-generator"]
         fetch: false
-      titleConvo: true
+      titleConvo: false
       titleModel: "mcq-generator"
       summarize: false
       forcePrompt: false

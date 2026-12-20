@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Build-AI — Affiche (A3 portrait)</title>
+<style>
+  @page { size: 297mm 420mm; margin: 0; }
+  :root{ --ink:#14202e; --mute:#4d5a69; --yellow:#ffc400; --link:#1c4f8f; }
+  *{ box-sizing:border-box; margin:0; padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  html,body{ width:297mm; height:420mm; overflow:hidden; background:#fff; color:var(--ink);
+    font-family:"Bahnschrift","DIN Alternate",sans-serif; }
+  .a{ position:absolute; }
+
+  .top{ left:0; top:0; width:297mm; height:158mm; background:var(--yellow); }
+  .brand{ left:18mm; top:15mm; font-size:11mm; font-weight:700; }
+  .what{ right:18mm; top:18mm; font-size:6mm; }
+  .rule{ left:18mm; top:32mm; width:261mm; border-top:.9mm solid var(--ink); }
+  h1{ left:17mm; top:39mm; font-size:32mm; line-height:.95; font-weight:700; font-stretch:75%; text-transform:uppercase; }
+  .sub{ left:18mm; top:134mm; width:262mm; font-size:8.4mm; line-height:1.25; }
+
+  .label{ left:18mm; top:164.5mm; font-size:4.4mm; color:var(--mute); }
+
+  .sheet{ left:18mm; top:172mm; width:182mm; height:132mm; border:.6mm solid var(--ink); box-shadow:3mm 3mm 0 var(--ink); background:#fff; }
+  .q{ padding:5mm 8mm; border-bottom:.4mm solid var(--ink); font-size:6.4mm; font-weight:700; line-height:1.25; background:#f2f3f1; }
+  .ans{ padding:3mm 8mm 0; font-family:Cambria,Georgia,serif; font-size:7.4mm; line-height:1.45; }
+  .ans p{ margin-top:3.6mm; }
+  .ref{ font-family:"Bahnschrift",sans-serif; color:var(--link); font-weight:700; font-size:6mm; }
+  .warn{ font-family:"Bahnschrift",sans-serif; background:var(--yellow); font-size:5.6mm; padding:.2mm 1mm; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  .src{ position:absolute; left:8mm; right:8mm; bottom:5mm; border-top:.3mm solid #9aa2ab; padding-top:2.6mm; font-size:4.4mm; line-height:1.55; }
+  .src b{ font-size:4.8mm; display:block; }
+  .src span{ color:var(--link); text-decoration:underline; }
+
+  .note{ left:213mm; width:66mm; font-size:5.2mm; line-height:1.28; border-top:.9mm solid var(--ink); padding-top:2.4mm; }
+  .note b{ display:block; font-size:6.4mm; font-stretch:80%; padding-bottom:.8mm; }
+  svg.lead{ position:absolute; left:0; top:0; width:297mm; height:420mm; }
+
+  .uses{ left:18mm; top:314mm; width:261mm; display:grid; grid-template-columns:1fr 1fr 1fr; border-top:1.4mm solid var(--ink); }
+  .uses div{ padding:4mm 6mm 0 0; font-size:5mm; line-height:1.32; }
+  .uses div + div{ border-left:.35mm solid var(--ink); padding-left:6mm; }
+  .uses h2{ font-size:9.6mm; font-stretch:77%; line-height:1; padding-bottom:2.4mm; }
+
+  .who{ left:18mm; top:355mm; width:261mm; font-size:5.4mm; color:var(--mute); }
+
+  .foot{ left:0; top:368mm; width:297mm; height:52mm; background:var(--ink); color:#fff; }
+  .cta{ left:18mm; top:377mm; font-size:15mm; font-weight:700; font-stretch:77%; text-transform:uppercase; color:var(--yellow); }
+  .try{ left:18mm; top:398mm; font-size:7mm; color:#fff; }
+  .by{ right:18mm; top:398mm; font-size:4.6mm; text-align:right; line-height:1.4; color:#fff; }
+</style>
+</head>
+<body>
+
+<div class="a top"></div>
+<div class="a brand">Build-AI</div>
+<div class="a what">L'assistant technique du BTP</div>
+<div class="a rule"></div>
+<h1 class="a">Sur un chantier,<br>«&nbsp;je crois&nbsp;»<br>ne suffit pas.</h1>
+<div class="a sub">Posez une question de chantier. La réponse arrive avec ses sources, à ouvrir et à vérifier.</div>
+
+<div class="a label">Exemple illustratif d'une réponse</div>
+<div class="a sheet">
+  <div class="q">Quelles normes pour un ouvrage en béton ?</div>
+  <div class="ans">
+    <p>L'exécution des ouvrages en béton<br>relève du <b>NF&nbsp;DTU&nbsp;21</b>&nbsp;<span class="ref" id="r1">[1]</span>.</p>
+    <p>Leur calcul est traité par l'<b>Eurocode&nbsp;2</b>&nbsp;<span class="ref">[2]</span>.</p>
+    <p>Le béton lui-même est spécifié par la <b>NF&nbsp;EN&nbsp;206</b> <span class="warn">⚠&nbsp;non trouvé littéralement dans la source citée — à vérifier</span>&nbsp;<span class="ref">[1]</span>.</p>
+  </div>
+  <div class="src">
+    <b>Sources</b>
+    1. <span>Le DTU 21, la norme d'exécution des ouvrages en béton</span> — toutsurlebeton.fr<br>
+    2. <span>Publications Eurocodes</span> — eurocodes.jrc.ec.europa.eu
+  </div>
+</div>
+
+<div class="a note" style="top:213.2mm"><b>Un numéro, une source</b>Le renvoi mène à la page d'origine. Pour un PDF, le numéro de page est indiqué quand il est connu.</div>
+<div class="a note" style="top:253.4mm"><b>Le doute est affiché</b>Une norme citée mais absente du texte source est signalée, au lieu de passer pour acquise.</div>
+<div class="a note" style="top:172mm"><b>Des sources choisies</b>INRS, OPPBTP, Cerema et d'autres références du métier.</div>
+
+<svg class="a lead" viewBox="0 0 297 420" fill="none" stroke="#14202e" stroke-width=".55">
+  <path d="M213 213.6H104"/><circle cx="104" cy="213.6" r="1.1" fill="#14202e"/>
+  <path d="M213 253.8H189"/><circle cx="189" cy="253.8" r="1.1" fill="#14202e"/>
+</svg>
+
+<div class="a uses">
+  <div><h2>Interroger</h2>Une réponse structurée, dans la langue de votre question.</div>
+  <div><h2>Préparer un cours</h2>Un sujet suffit : plan en chapitres, contenu sourcé, export Word et PDF.</div>
+  <div><h2>Évaluer</h2>Un QCM au niveau voulu, avec corrigé sourcé et sujet PDF pour les élèves.</div>
+</div>
+
+<div class="a who">Pour les formateurs, les apprentis, les étudiants en génie civil et les équipes de chantier.</div>
+
+<div class="a foot"></div>
+<div class="a cta">Testez-le sur le stand</div>
+<div class="a try">« Quels risques pour un travail en hauteur ? »</div>
+<div class="a by">Projet BUT Informatique<br>2026</div>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Build-AI — Architecture (A3 paysage)</title>
+<style>
+  @page { size: 420mm 297mm; margin: 0; }
+  :root{
+    --ink:#14202e; --mute:#4d5a69; --line:#14202e; --yellow:#ffc400; --soft:#f2f3f1;
+    --bronze:#96552a; --silver:#68757f; --gold:#b08400; --plat:#274b73;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  html,body{ width:420mm; height:297mm; overflow:hidden; background:#fff; color:var(--ink);
+    font-family:"Bahnschrift","DIN Alternate",sans-serif; }
+  .a{ position:absolute; }
+  svg.lines{ position:absolute; left:0; top:0; width:420mm; height:297mm; }
+  .cond{ font-stretch:75%; }
+
+  h1{ font-size:17mm; line-height:1; font-weight:700; font-stretch:80%; }
+  h1 span{ font-weight:300; }
+  .lead{ font-size:5mm; color:var(--mute); }
+
+  .band{ font-size:3.8mm; font-weight:700; letter-spacing:.3mm; writing-mode:vertical-rl; transform:rotate(180deg);
+    text-align:center; border-left:.5mm solid var(--ink); padding-left:2mm; }
+  .band small{ display:block; font-weight:300; letter-spacing:0; font-size:3.2mm; }
+
+  .box{ border:.45mm solid var(--line); background:#fff; }
+  .hd{ padding:1.8mm 3mm 1.6mm; color:#fff; display:flex; align-items:baseline; gap:2.5mm; }
+  .hd b{ font-size:5.6mm; font-stretch:80%; letter-spacing:.2mm; white-space:nowrap; }
+  .hd span{ font-size:3.5mm; font-weight:300; white-space:nowrap; }
+  .bd{ padding:2.4mm 3mm; font-size:4.05mm; line-height:1.28; font-weight:400; }
+  .bd p{ padding:1.35mm 0; border-bottom:.2mm solid #d6d9dc; }
+  .bd p:last-child{ border-bottom:0; }
+  .file{ font-family:Consolas,monospace; font-size:2.9mm; color:var(--mute); }
+  .mark{ background:var(--yellow); padding:2mm 2.6mm; font-size:3.95mm; line-height:1.28; }
+  .mark b{ display:block; font-size:4.4mm; }
+
+  .store{ border:.45mm solid var(--ink); background:var(--soft); text-align:center; padding-top:4.2mm; height:27mm; }
+  .store b{ display:block; font-size:6mm; font-stretch:85%; }
+  .store span{ display:block; font-size:3.4mm; color:var(--mute); line-height:1.3; padding:0 2mm; }
+
+  .tag{ font-size:3.1mm; color:var(--mute); background:#fff; padding:0 1.2mm; white-space:nowrap; }
+
+  table{ border-collapse:collapse; font-size:3.4mm; width:100%; }
+  td{ border-top:.2mm solid #c9cdd2; padding:1.05mm 2mm 1.05mm 0; vertical-align:top; }
+  td:first-child{ color:var(--mute); width:58mm; }
+
+  .cart{ border:.7mm solid var(--ink); display:grid; grid-template-columns:1fr 1fr 1fr; grid-template-rows:14mm 8.5mm 8.5mm; }
+  .cart div{ border-right:.25mm solid var(--ink); border-bottom:.25mm solid var(--ink); padding:1mm 2mm; font-size:3.4mm; white-space:nowrap; }
+  .cart div i{ display:block; font-style:normal; font-size:2.3mm; color:var(--mute); }
+  .cart .name{ grid-column:1 / -1; background:var(--yellow); font-size:7.5mm; font-weight:700; font-stretch:80%; padding-top:2.6mm; }
+</style>
+</head>
+<body>
+
+<!-- cadre de plan -->
+<div class="a" style="left:7mm;top:7mm;width:406mm;height:283mm;border:.7mm solid var(--ink)"></div>
+
+<!-- titre -->
+<div class="a" style="left:15mm;top:13mm"><h1>Build-AI <span>/ architecture</span></h1></div>
+<div class="a lead" style="left:15mm;top:33mm">Assistant technique pour le BTP : du document publié en ligne à la réponse qui cite sa source.</div>
+<div class="a" style="left:305mm;top:16mm;width:100mm;font-size:3.4mm;line-height:2">
+  <svg width="16mm" height="3mm" viewBox="0 0 16 3" style="vertical-align:middle"><path d="M0 1.5H13" stroke="#14202e" stroke-width=".6"/><path d="M12 0L16 1.5L12 3Z" fill="#14202e"/></svg>&nbsp; préparation de la base (écriture)<br>
+  <svg width="16mm" height="3mm" viewBox="0 0 16 3" style="vertical-align:middle"><path d="M0 1.5H13" stroke="#274b73" stroke-width=".6" stroke-dasharray="2 1.2"/><path d="M12 0L16 1.5L12 3Z" fill="#274b73"/></svg>&nbsp; à chaque demande (lecture)<br>
+  <span style="display:inline-block;width:16mm;height:3.4mm;background:var(--yellow);vertical-align:middle"></span>&nbsp; garde-fous contre les erreurs du modèle
+</div>
+<div class="a" style="left:7mm;top:41mm;width:406mm;border-top:.45mm solid var(--ink)"></div>
+
+<!-- bandes -->
+<div class="a band" style="left:10mm;top:47mm;height:88mm">PRÉPARATION<small>run_pipeline.py</small></div>
+<div class="a band" style="left:10mm;top:145mm;height:27mm">BASES</div>
+<div class="a band" style="left:10mm;top:185mm;height:61mm">UTILISATION<small>main.py</small></div>
+
+<!-- ===== PRÉPARATION ===== -->
+<div class="a box" style="left:24mm;top:47mm;width:60mm;height:88mm">
+  <div class="hd" style="background:var(--ink)"><b>SOURCES</b><span>web et PDF</span></div>
+  <div class="bd">
+    <p>INRS · OPPBTP</p>
+    <p>PréventionBTP · Cerema</p>
+    <p>Eurocodes (JRC) · CIBSE</p>
+    <p>Batirama · Infociments</p>
+    <p>Guides DTU : FFB, CODIFAB</p>
+    <p style="color:var(--mute)">Liste choisie à la main, déclarée dans <span class="file">domains/btp.yaml</span></p>
+  </div>
+</div>
+
+<div class="a box" style="left:93mm;top:47mm;width:76mm;height:88mm">
+  <div class="hd" style="background:var(--bronze)"><b>1 · BRONZE</b><span>collecte</span></div>
+  <div class="bd">
+    <p>Navigation automatisée (Playwright)</p>
+    <p>Pages d'index : liens classés par pertinence</p>
+    <p>PDF téléchargés et lus page par page</p>
+    <p>Images et titres de section extraits</p>
+    <p>Documents bruts versionnés</p>
+    <p class="file">src/bronze/ai_scraper.py</p>
+  </div>
+</div>
+
+<div class="a box" style="left:178mm;top:47mm;width:88mm;height:88mm">
+  <div class="hd" style="background:var(--silver)"><b>2 · SILVER</b><span>transformation</span></div>
+  <div class="bd">
+    <p>Découpage en passages (2 000 tokens max.)</p>
+    <p>Titre de section et n° de page conservés</p>
+    <p>Résumé et thème, modèle choisi selon la langue</p>
+    <p>Images décrites par un modèle de vision, puis cherchables comme du texte</p>
+    <p>Vecteurs BGE-M3, 1 024 dimensions, calculés en local</p>
+    <p class="file">src/silver/</p>
+  </div>
+</div>
+
+<div class="a box" style="left:275mm;top:47mm;width:131mm;height:88mm">
+  <div class="hd" style="background:var(--gold)"><b>3 · GOLD</b><span>indexation</span></div>
+  <div class="bd">
+    <p>Lemmatisation (spaCy) pour la recherche par mots</p>
+    <p>Double index : lexical et vectoriel</p>
+    <p>Un LLM extrait des triplets <b>sujet – relation – objet</b></p>
+  </div>
+  <div class="mark" style="margin:0 3mm">
+    <b>Filtre ontologique (OWL) avant le graphe</b>
+    8 types d'entités (matériau, norme, risque, procédure…) et 18 relations autorisées. Chaque relation impose les types qu'elle relie. Les triplets non conformes sont mis en quarantaine. Le fichier .owl est verrouillé par empreinte SHA-256.
+  </div>
+  <div class="bd" style="padding-top:1.6mm"><span class="file">src/gold/ · src/core/ontology.py</span></div>
+</div>
+
+<!-- ===== BASES ===== -->
+<div class="a store" style="left:93mm;top:145mm;width:173mm"><b>MongoDB</b><span>documents bruts · passages et métadonnées · cache des descriptions d'images · quarantaine du graphe</span></div>
+<div class="a store" style="left:275mm;top:145mm;width:41mm"><b>Elasticsearch</b><span>index lexical<br>BM25</span></div>
+<div class="a store" style="left:320mm;top:145mm;width:41mm"><b>Qdrant</b><span>index vectoriel<br>similarité de sens</span></div>
+<div class="a store" style="left:365mm;top:145mm;width:41mm"><b>Neo4j</b><span>graphe de<br>connaissances</span></div>
+
+<!-- ===== UTILISATION ===== -->
+<div class="a box" style="left:24mm;top:185mm;width:52mm;height:65mm">
+  <div class="hd" style="background:var(--ink)"><b>LibreChat</b><span>:3080</span></div>
+  <div class="bd">
+    <p>Interface de discussion</p>
+    <p>Trois assistants au choix&nbsp;: questions, cours, QCM</p>
+    <p>Réponse affichée au fil de l'eau</p>
+  </div>
+</div>
+
+<div class="a box" style="left:87mm;top:185mm;width:60mm;height:65mm">
+  <div class="hd" style="background:var(--ink)"><b>API FastAPI</b><span>:8080</span></div>
+  <div class="bd">
+    <p>Format compatible OpenAI (flux SSE)</p>
+    <p class="file" style="font-size:3.2mm;color:var(--ink)">/rag · /course · /mcq</p>
+    <p>Accès par jeton</p>
+    <p>Signaux de vie pendant les longues générations</p>
+  </div>
+</div>
+
+<div class="a box" style="left:158mm;top:185mm;width:108mm;height:65mm">
+  <div class="hd" style="background:var(--plat)"><b>4 · PLATINUM</b><span>génération</span></div>
+  <div class="bd" style="padding-bottom:1mm">
+    <p><b>Questions</b> : réponse avec renvois numérotés</p>
+    <p><b>Cours</b> : 3 agents (recherche, lacunes, rédaction) → Word, PDF</p>
+    <p><b>QCM</b> : explications sourcées, PDF pour l'étudiant</p>
+  </div>
+  <div class="mark" style="margin:0 3mm">
+    Tout code de norme est recherché mot pour mot dans la source citée. Absent : signalé (questions, QCM) ou journalisé (cours).
+  </div>
+</div>
+
+<div class="a box" style="left:275mm;top:185mm;width:131mm;height:65mm">
+  <div class="hd" style="background:var(--plat)"><b>RECHERCHE HYBRIDE</b><span>src/gold/hybrid_retriever.py</span></div>
+  <div class="bd" style="padding-bottom:1mm">
+    <p>Les trois index sont interrogés pour chaque demande</p>
+    <p>Fusion des rangs (RRF)&nbsp;:<br><b>score = 0,25 / (60 + rang mots) + 0,75 / (60 + rang sens)</b></p>
+    <p>Priorité à la variété : 2 passages par site tant que possible</p>
+    <p>Faits du graphe reclassés par proximité avec la question</p>
+  </div>
+</div>
+
+<!-- ===== bas de planche ===== -->
+<div class="a" style="left:7mm;top:253mm;width:406mm;border-top:.45mm solid var(--ink)"></div>
+<div class="a" style="left:15mm;top:256mm;width:170mm">
+  <div style="font-size:4.2mm;font-weight:700;padding-bottom:1.4mm">Modèles utilisés</div>
+  <table>
+    <tr><td>Réponses, cours, QCM</td><td>Mistral — ministral-14b</td></tr>
+    <tr><td>Description des images</td><td>Mistral — mistral-medium</td></tr>
+    <tr><td>Résumés, selon la langue</td><td>FR, ES : Mistral · EN : gpt-oss-120b (Groq) · DE : SauerkrautLM 8B</td></tr>
+    <tr><td>Vecteurs</td><td>BAAI/bge-m3, exécuté en local</td></tr>
+  </table>
+</div>
+<div class="a" style="left:197mm;top:256mm;width:70mm;font-size:3.4mm;line-height:1.4">
+  <div style="font-size:4.2mm;font-weight:700;padding-bottom:1.4mm">Déploiement</div>
+  Python, Docker Compose.<br>
+  Bases et interface tournent sur la machine ; les modèles de langage sont appelés par API.<br>
+  Changer de métier : un profil YAML et son ontologie.
+</div>
+<div class="a cart" style="left:276mm;top:256mm;width:134mm">
+  <div class="name">Schéma d'architecture — Build-AI</div>
+  <div><i>Domaine</i>BTP</div><div><i>Cadre</i>BUT Informatique</div><div><i>Date</i>Décembre 2026</div>
+  <div><i>Interface</i>LibreChat</div><div><i>Format</i>A3 paysage</div><div><i>Planche</i>1 / 1</div>
+</div>
+
+<!-- ===== flèches (unités = mm) ===== -->
+<svg class="lines" viewBox="0 0 420 297">
+  <defs>
+    <marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#14202e"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#274b73"/></marker>
+  </defs>
+  <g stroke="#14202e" stroke-width=".65" fill="none">
+    <path d="M84 91H93"   marker-end="url(#w)"/>
+    <path d="M169 91H178" marker-end="url(#w)"/>
+    <path d="M266 91H275" marker-end="url(#w)"/>
+    <path d="M131 135V145" marker-end="url(#w)"/>
+    <path d="M214 135V145" marker-end="url(#w)"/>
+    <path d="M250 145V135" marker-end="url(#w)"/>
+    <path d="M295.5 135V145" marker-end="url(#w)"/>
+    <path d="M340.5 135V145" marker-end="url(#w)"/>
+    <path d="M385.5 135V145" marker-end="url(#w)"/>
+  </g>
+  <g stroke="#274b73" stroke-width=".75" fill="none" stroke-dasharray="2.4 1.4">
+    <path d="M295.5 172V185" marker-end="url(#r)"/>
+    <path d="M340.5 172V185" marker-end="url(#r)"/>
+    <path d="M385.5 172V185" marker-end="url(#r)"/>
+  </g>
+  <g stroke="#274b73" stroke-width=".75" fill="none">
+    <path d="M76 216H87"   marker-start="url(#r)" marker-end="url(#r)"/>
+    <path d="M147 216H158" marker-start="url(#r)" marker-end="url(#r)"/>
+    <path d="M266 216H275" marker-start="url(#r)" marker-end="url(#r)"/>
+  </g>
+</svg>
+
+</body>
+</html>
